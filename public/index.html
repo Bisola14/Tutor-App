@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutor App | Learning together</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="brand"><span class="mark">T</span><div><strong>Tutor App</strong><small>Learning together</small></div></div><button id="logout" class="outline" hidden>Sign out</button></header>
+<main>
+  <p class="eyebrow">STUDENT & TUTOR PORTAL</p>
+  <h1>Make time for learning.</h1>
+  <p class="intro">Find a tutor, arrange a lesson and keep your conversations in one place.</p>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section id="auth" class="columns">
+    <form id="login" class="panel"><h2>Welcome back</h2><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+    <form id="register" class="panel"><h2>Create an account</h2><label>Name<input name="name" required maxlength="80"></label><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" minlength="10" maxlength="128" required autocomplete="new-password"></label><label>Account type<select name="role"><option value="student">Student</option><option value="tutor">Tutor</option></select></label><label id="subject-wrap" hidden>Teaching subject<input name="subject" maxlength="100"></label><button>Create account</button></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="section-heading"><div><p class="eyebrow" id="role"></p><h2 id="welcome"></h2></div><button id="refresh" class="outline">Refresh</button></div>
+    <div class="metrics"><div><small>Pending</small><strong id="pending">0</strong></div><div><small>Confirmed</small><strong id="confirmed">0</strong></div><div><small>Completed</small><strong id="completed">0</strong></div></div>
+    <div class="columns">
+      <section class="panel" id="directory"><h2>Find a tutor</h2><form id="search" class="inline"><input name="q" aria-label="Search tutors" placeholder="Name or subject"><button>Search</button></form><div id="tutors" class="stack"></div>
+        <form id="booking" hidden><h3 id="booking-title"></h3><input type="hidden" name="tutorId"><label>Lesson topic<input name="subject" maxlength="120" required></label><label>Starts (your local time)<input name="startsAt" type="datetime-local" step="1800" required></label><p class="muted">Lessons are one hour. Your tutor will confirm the request.</p><button>Request lesson</button></form>
+      </section>
+      <form id="profile" class="panel"><h2>My profile</h2><label>Name<input name="name" required maxlength="80"></label><label id="profile-subject">Teaching subject<input name="subject" maxlength="100"></label><label>About me<textarea name="bio" maxlength="500" rows="3"></textarea></label><button>Save profile</button></form>
+    </div>
+    <section class="panel"><h2>My lessons</h2><div id="lessons" class="stack"></div></section>
+    <section class="panel" id="conversation" hidden><div class="section-heading"><h2 id="chat-title">Lesson messages</h2><button type="button" class="outline" id="close-chat">Close</button></div><div id="messages" class="stack"></div><form id="message" class="inline"><input name="body" maxlength="1000" required aria-label="Message" placeholder="Write a message"><button>Send</button></form></section>
+  </section>
+</main><footer>Portfolio prototype · Use fictional details only.</footer>
+</body></html>
